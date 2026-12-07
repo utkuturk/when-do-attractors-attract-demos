@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <script type="text/javascript" src="jquery.min.js"></script>
+    <script type="text/javascript" src="jquery-ui.min.js"></script>
+    <script type="text/javascript" src="jsDump.js"></script>
+    <script type="text/javascript" src="PluginDetect.js"></script>
+    <script type="text/javascript" src="util.js"></script>
+    <script type="text/javascript" src="shuffle.js"></script>
+    <script type="text/javascript" src="json.js"></script>
+    <script type="text/javascript" src="soundmanager2-jsmin.js"></script>
+    <script type="text/javascript" src="backcompatcruft.js"></script>
+    <script type='text/javascript' src='./js_includes/AcceptabilityJudgment.js'></script> <script type='text/javascript' src='./js_includes/DashedAcceptabilityJudgment.js'></script> <script type='text/javascript' src='./js_includes/DashedSentence.js'></script> <script type='text/javascript' src='./js_includes/FlashSentence.js'></script> <script type='text/javascript' src='./js_includes/Form.js'></script> <script type='text/javascript' src='./js_includes/Message.js'></script> <script type='text/javascript' src='./js_includes/PennController.js'></script> <script type='text/javascript' src='./js_includes/Question.js'></script> <script type='text/javascript' src='./js_includes/Scale.js'></script> <script type='text/javascript' src='./js_includes/Separator.js'></script> <script type='text/javascript' src='./js_includes/VBox.js'></script>
+    <script type='text/javascript' src='./data_includes/main.js'></script>
+    <script type="text/javascript" src="conf.js"></script>
+    <script type="text/javascript" src="chunks.js"></script>
+    <script type="text/javascript">
+
+  const get_params = Object.fromEntries(window.location.search.replace(/^\?/,'').split("&").map(v=>v.split('=')));
+  const is_static = ("static" in get_params || !window.location.protocol.toLowerCase().match(/^https?:$/));
+
+  window.__server_py_script_name__ = window.__server_py_script_name__ || "/";
+
+  if (window.__counter_value_from_server__ === undefined)
+    window.__counter_value_from_server__ = Math.round(1000 * Math.random());
+  if ("withsquare" in get_params)
+      window.__counter_value_from_server__ = parseInt(get_params.withsquare);
+
+  const oldAjax = $.ajax;
+  $.ajax = function(...params) {
+      const splitUrl = ((params[0]||Object()).url||"").split("?");
+      const localDict = window.CHUNKS_DICT||Object();
+      if (splitUrl[1] == "allchunks=1" && (is_static || Object.keys(localDict).length>0))
+        return params[0].success.call(this, JSON.stringify(localDict));
+      else if (!is_static)
+        return oldAjax.apply(this, params);
+      else if (params[0].type == "POST") {
+        const blob = new Blob([params[0].data], {type: "text/plain"});
+        const link = document.createElement("A");
+        link.download = "results_"+Date.now()+".bak";
+        link.href = URL.createObjectURL(blob);
+        document.body.append(link);
+        link.click();
+      }
+      if (params[0].success instanceof Function)
+        return params[0].success.call(this);
+  }
+
+    </script>
+    <script type="text/javascript" src="main.js"></script>
+    <link rel='stylesheet' type='text/css' href='./css_includes/DashedSentence.css'> <link rel='stylesheet' type='text/css' href='./css_includes/FlashSentence.css'> <link rel='stylesheet' type='text/css' href='./css_includes/Form.css'> <link rel='stylesheet' type='text/css' href='./css_includes/Message.css'> <link rel='stylesheet' type='text/css' href='./css_includes/PennController.css'> <link rel='stylesheet' type='text/css' href='./css_includes/Question.css'> <link rel='stylesheet' type='text/css' href='./css_includes/Scale.css'> <link rel='stylesheet' type='text/css' href='./css_includes/Separator.css'> <link rel='stylesheet' type='text/css' href='./css_includes/global_main.css'>
+    <title>Experiment</title>
+    <script type="text/javascript">document.title = conf_pageTitle;</script>
+</head>
+<body id="bod">
+<noscript><p>You need to have Javascript enabled in order to use this page.</p></noscript>
+</body>
+</html>
