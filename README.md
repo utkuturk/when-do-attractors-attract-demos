@@ -9,7 +9,6 @@ The demos run entirely in the browser, and do not send data, results or recordin
 | `index.html` | landing page |
 | `figures/` | paper Figures 2, 3, 6, 7, 11, 12 and 16 as PNG |
 | `experiment1/` ... `experiment4/`, `codability_norming/` | one demo each; open `experiment.html?static=1` |
-| `build_site.py` | rebuilds the demo folders and `figures/` |
 
 The `?static=1` in each demo link puts PCIbex in static mode. Without it the page would try to reach a PCIbex server, and send data.
 
